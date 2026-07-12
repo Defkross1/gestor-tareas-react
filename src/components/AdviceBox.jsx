@@ -14,7 +14,7 @@ function AdviceBox() {
  const data = await response.json();
  setAdvice(data.slip.advice);
  } catch (error) {
- setError('No se pudo cargar el consejo desde la API.');
+ setError(error?.message || 'No se pudo cargar el consejo desde la API.');
  } finally {
  setLoading(false);
  }
